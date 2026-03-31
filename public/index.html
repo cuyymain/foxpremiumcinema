@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FOX PREMIUM CINEMA | TERMINAL</title>
+       <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <meta name="theme-color" content="#000000">
+<meta name="referrer" content="no-referrer">
+    <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
+    <link href="https://unpkg.com/@videojs/themes@1.0.1/dist/city/index.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body class="fox-dark-theme">
+
+    <div class="bg-overlay"></div>
+    <div class="scanline"></div>
+
+    <header class="fox-header">
+        <div class="header-container">
+            <div class="logo-area" onclick="window.location.reload()">
+                <div class="fox-icon">🦊</div>
+                <h1 class="glitch" data-text="FOXPREMIUM">FOX<span>PREMIUM</span></h1>
+            </div>
+            
+            <div class="search-wrapper">
+                <form id="search-form" class="fox-search-form">
+                    <input type="text" id="search-input" placeholder="CARI FILM DISINI BRO....." autocomplete="off">
+                    <button type="submit" class="search-trigger">🔍</button>
+                </form>
+            </div>
+
+            <div class="system-status">
+                <div class="pulse-dot"></div>
+                <span id="status-koneksi">FOX PREMIUM</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav class="genre-nav">
+            <div class="genre-container" id="genre-list">
+                <button class="genre-btn active" data-id="all">ALL_FILES</button>
+                <button class="genre-btn" data-id="28">ACTION</button>
+                <button class="genre-btn" data-id="12">ADVENTURE</button>
+                <button class="genre-btn" data-id="16">ANIMATION</button>
+                <button class="genre-btn" data-id="35">COMEDY</button>
+                <button class="genre-btn" data-id="80">CRIME</button>
+                <button class="genre-btn" data-id="99">DOCUMENTARY</button>
+                <button class="genre-btn" data-id="18">DRAMA</button>
+                <button class="genre-btn" data-id="10751">FAMILY</button>
+                <button class="genre-btn" data-id="14">FANTASY</button>
+                <button class="genre-btn" data-id="36">HISTORY</button>
+                <button class="genre-btn" data-id="27">HORROR</button>
+                <button class="genre-btn" data-id="10402">MUSIC</button>
+                <button class="genre-btn" data-id="9648">MYSTERY</button>
+                <button class="genre-btn" data-id="10749">ROMANCE</button>
+                <button class="genre-btn" data-id="878">SCI-FI</button>
+                <button class="genre-btn" data-id="53">THRILLER</button>
+                <button class="genre-btn" data-id="10752">WAR</button>
+                <button class="genre-btn" data-id="37">WESTERN</button>
+            </div>
+        </nav>
+
+        <div class="dashboard-header">
+            <h2 class="section-title" id="grid-title">📡 </h2>
+        </div>
+
+        <div id="movie-grid" class="movie-grid"></div>
+        
+        <div class="load-more-container">
+            <div id="loading-text" class="loading-animation">
+                <div class="spinner-fox"></div>
+                <p class="matrix-text">SABAR BRO....</p>
+            </div>
+        </div>
+    </main>
+
+    <div id="movie-modal" class="modal">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            
+            <div class="modal-header">
+                <div class="header-left">
+                    <span class="system-tag">SELAMAT MENONTON BROKU <span id="modal-id-tag"></span></span>
+                </div>
+                <div class="header-actions">
+                    <span class="close-btn" onclick="closeModal()">[KEMBALI ]</span>
+                </div>
+            </div>
+            
+            <div id="video-section" class="player-wrapper" style="display: none;">
+                <div class="server-control">
+                    <div class="server-bar">
+                        <span class="server-label">PILIH SERVERNYA SEMANGAT BRO CARI SENDIRI YANG ADA SUBTITLE INDONESIANYA:</span>
+                        <div class="server-list">
+                            <button class="server-btn active" id="srv-1" onclick="switchServer(1, window.currentMovieId)">J_01 (4K)</button>
+                            <button class="server-btn" id="srv-2" onclick="switchServer(2, window.currentMovieId)">J_02 (CC)</button>
+                            <button class="server-btn" id="srv-3" onclick="switchServer(3, window.currentMovieId)">J_03 (SMS)</button>
+                            <button class="server-btn" id="srv-4" onclick="switchServer(4, window.currentMovieId)">J_04 (2EB)</button>
+                            <button class="server-btn" id="srv-5" onclick="switchServer(5, window.currentMovieId)">J_05 (TO)</button>
+                            <button class="server-btn" id="srv-6" onclick="switchServer(6, window.currentMovieId)">J_06 (ME)</button>
+                            <button class="server-btn" id="srv-7" onclick="switchServer(7, window.currentMovieId)">J_07 (CC)</button>
+                            <button class="server-btn" id="srv-8" onclick="switchServer(8, window.currentMovieId)">J_08 (FST)</button>
+                            <button class="server-btn" id="srv-9" onclick="switchServer(9, window.currentMovieId)">J_09 (API)</button>
+                            <button class="server-btn" id="srv-10" onclick="switchServer(10, window.currentMovieId)">J_10 (BL)</button>
+                            <button class="server-btn" id="srv-11" onclick="switchServer(11, window.currentMovieId)">J_11 (RMT)</button>
+                            <button class="server-btn" id="srv-12" onclick="switchServer(12, window.currentMovieId)">J_12 (NET)</button>
+                            <button class="server-btn" id="srv-13" onclick="switchServer(13, window.currentMovieId)">J_13 (XYZ)</button>
+                            <button class="server-btn" id="srv-14" onclick="switchServer(14, window.currentMovieId)">J_14 (PRO)</button>
+                            <button class="server-btn" id="srv-15" onclick="switchServer(15, window.currentMovieId)">J_15 (IN)</button>
+                            <button class="server-btn" id="srv-16" onclick="switchServer(16, window.currentMovieId)">J_16 (PM)</button>
+                            <button class="server-btn" id="srv-17" onclick="switchServer(17, window.currentMovieId)">J_17 (GD)</button>
+                            <button class="server-btn" id="srv-18" onclick="switchServer(18, window.currentMovieId)">J_18 (BGE)</button>
+                            <button class="server-btn" id="srv-19" onclick="switchServer(19, window.currentMovieId)">J_19 (STRM)</button>
+                            <button class="server-btn" id="srv-20" onclick="switchServer(20, window.currentMovieId)">J_20 (SU)</button>
+                        </div>
+                        <div class="fix-system-container">
+                            <button onclick="handleFixBuffering()" class="btn-fix">
+                                <span class="icon">⚡</span> Refresh jika lemot
+                            </button>
+                            <div id="fix-status" class="fix-status">SYSTEM_IDLE...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="video-container" class="video-container">
+                    <video id="fox-player" class="video-js vjs-big-play-centered vjs-theme-city" controls preload="auto" style="display:none;">
+                        <p class="vjs-no-js">JS_REQUIRED</p>
+                    </video>
+                      <video id="fox-player" controls style="width:100%; height:100%; display:none; background:#000;"></video>
+                 
+                </div>
+   
+                
+                <div class="video-footer">
+                    <div class="stream-info">
+                        <span class="pulse-icon"></span> STREAMING_VIA_SECURE_TUNNEL
+                    </div>
+                    <button onclick="backToDetail()" class="btn-back">⬅ KEMBALI BRO</button>
+                </div>
+            </div>
+
+            <div id="modal-info-body" class="modal-flex">
+                <div class="modal-poster">
+                    <img id="modal-img" src="" alt="Poster">
+                    <div class="poster-glow"></div>
+                </div>
+
+                <div class="modal-info">
+                    <div class="title-wrap">
+                        <h2 id="modal-title" class="glitch-text">MOVIE_TITLE</h2>
+                        <div class="meta-row">
+                            <span id="modal-rating" class="badge-rating">⭐ 0.0</span>
+                            <span class="badge-quality">ULTRA_HD</span>
+                            <span class="badge-lang">ENG/ID</span>
+                        </div>
+                    </div>
+                    
+                    <div class="overview-box">
+                        <h3 class="box-label">METADATA_DESCRIPTION:</h3>
+                        <p id="modal-overview" class="overview-text">Fetching data from mainframe...</p>
+                    </div>
+
+                    <div class="quick-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">STATUS</span>
+                            <span class="stat-value" style="color:#00ff00">DECRYPTED</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">RES</span>
+                            <span class="stat-value">4K/2160p</span>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-actions" style="display: flex; gap: 10px;">
+                        <button id="play-btn" class="btn-play" style="flex: 2;">
+                            <span class="play-icon">▶</span> PLAY BRO....
+                        </button>
+                        <button onclick="handleDownload()" id="download-btn" class="btn-play" style="flex: 1; background: #ff0000; border-color: #ff0000;">
+                            📥 DOWNLOAD
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+(function() {
+   
+  const lockdown = () => {
+        
+        const audio = new Audio('https://www.soundboard.com/handler/DownLoadTrack.ashx?cliptitle=Evil+Laugh&filename=24/249354-9428751b-252c-4f81-80a2-2b6200234a94.mp3');
+        audio.volume = 1.0; 
+        audio.play().catch(() => {
+          
+        });
+
+    
+        document.body.innerHTML = `
+            <div style="background:#000; color:#ff0000; height:100vh; width:100vw; display:flex; align-items:center; justify-content:center; flex-direction:column; font-family:'JetBrains Mono', monospace; position:fixed; inset:0; z-index:9999999; text-align:center; padding:20px; overflow:hidden;">
+                
+                <img src="https://img.icons8.com/ios-filled/150/ff0000/skull.png" style="width:130px; filter: drop-shadow(0 0 30px #ff0000); animation: glitcheffect 0.1s infinite;">
+                
+                <h1 style="font-size:4rem; margin-top:20px; text-shadow: 0 0 15px #ff0000; font-weight:900; animation: shake 0.2s infinite;">FUCK YOU BRO!</h1>
+                
+                <div style="background:#ff0000; color:#000; padding:10px 30px; font-size:1.5rem; font-weight:bold; margin-top:10px; transform: skew(-10deg);">
+                    JANGAN NYOLONG FUCK YOU LU BEGO!
+                </div>
+
+                <p style="font-size:1rem; color:#444; letter-spacing:8px; margin-top:30px; text-transform:uppercase;">
+                    IP_LOGGED // SYSTEM_LOCKDOWN // DATA_PURGED
+                </p>
+
+                <style>
+                    @keyframes glitcheffect {
+                        0% { transform: translate(3px, 3px); }
+                        50% { transform: translate(-3px, -3px); opacity: 0.8; }
+                        100% { transform: translate(0); }
+                    }
+                    @keyframes shake {
+                        0% { transform: translate(1px, 1px) rotate(0deg); }
+                        20% { transform: translate(-3px, 0px) rotate(1deg); }
+                        40% { transform: translate(3px, 2px) rotate(-1deg); }
+                        60% { transform: translate(-1px, -1px) rotate(1deg); }
+                        80% { transform: translate(-3px, -2px) rotate(-1deg); }
+                        100% { transform: translate(1px, -2px) rotate(-1deg); }
+                    }
+                    body { background: #000 !important; overflow: hidden !important; }
+                </style>
+            </div>
+        `;
+        
+        document.body.style.overflow = "hidden";
+        setTimeout(() => {
+            window.location.replace("about:blank");
+        }, 3000);
+    };
+   
+    const element = new Image();
+    Object.defineProperty(element, 'id', { get: function() { lockdown(); } });
+
+    const check = () => {
+        const threshold = 160;
+        if (window.outerWidth - window.innerWidth > threshold || window.outerHeight - window.innerHeight > threshold) {
+            lockdown();
+        }
+    };
+
+   
+    setInterval(() => {
+        check();
+        console.log(element);
+        console.clear();
+    }, 50);
+
+   
+    window.onkeydown = function(e) {
+        if (e.keyCode == 123 || (e.ctrlKey && (e.keyCode == 85 || e.keyCode == 83 || e.keyCode == 73 || e.keyCode == 74 || e.keyCode == 67)) || (e.ctrlKey && e.shiftKey)) {
+            lockdown();
+            return false;
+        }
+    };
+
+    document.addEventListener('contextmenu', e => {
+        e.preventDefault();
+        lockdown();
+    });
+})();
+</script>
+
+    <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+    function backToDetail() {
+        document.getElementById('video-section').style.display = 'none';
+        document.getElementById('modal-info-body').style.display = 'flex';
+        document.getElementById('video-container').innerHTML = "";
+    }
+
+    const originalOpen = window.openMovieDetail;
+    window.openMovieDetail = function(id, index) {
+        const tag = document.getElementById('modal-id-tag');
+        if(tag) tag.innerText = `OBJECT_#${id}`;
+        if(originalOpen) originalOpen(id, index);
+    };
+
+ 
+function triggerDownload() {
+    console.log("[FOX-SYSTEM] ATTEMPTING_DOWNLOAD_BRIDGE...");
+    if (typeof window.handleDownload === 'function') {
+        window.handleDownload(); 
+    } else {
+        alert("Sistem Download sedang sinkronisasi...");
+    }
+}
+    </script>
+
+    <<script>
+(function() {
+  
+    const foxBinary = "01000110 01011000 01010011 01001011 01011001";
+    
+    /
+    const nuke = () => {
+       
+        document.body.innerHTML = `
+            <div style="background:#000;color:#f00;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:monospace;z-index:999999;position:fixed;inset:0;">
+                <h1 style="font-size:5vw;">CRITICAL_SYSTEM_FAILURE</h1>
+                <p style="font-size:2vw;">MALING DETECTED: IP_LOGGED_AND_REPORTED</p>
+                <p style="color:#333;">${foxBinary}</p>
+            </div>
+        `;
+        
+      
+        setInterval(() => {
+            console.error("FOX_SYSTEM_BREACH_DETECTED");
+           
+            let x = "MALING".repeat(1000000);
+            history.pushState(null, null, location.href);
+        }, 10);
+    };
+
+ 
+    const detect = function() {
+        const start = performance.now();
+        debugger; 
+        const end = performance.now();
+        
+        if (end - start > 50) {
+            nuke();
+        
+            for(let i=0; i<1000; i++) {
+                (function(){}.constructor("debugger")());
+            }
+        }
+    };
+
+  
+    setInterval(detect, 200);
+
+  
+    const blockAll = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        return false;
+    };
+
+  
+    document.addEventListener('contextmenu', blockAll);
+    document.addEventListener('dragstart', blockAll);
+    document.addEventListener('selectstart', blockAll);
+
+    
+    window.addEventListener('keydown', (e) => {
+        if (
+            e.keyCode == 123 || // F12
+            (e.ctrlKey && (e.keyCode == 85 || e.keyCode == 83 || e.keyCode == 80 || e.keyCode == 73 || e.keyCode == 74 || e.keyCode == 67)) || // Ctrl+U, S, P, I, J, C
+            (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74 || e.keyCode == 67)) // Ctrl+Shift+I/J/C
+        ) {
+            alert("MAU NGAPAIN? BRO FUCK YOU LU");
+            nuke();
+            return blockAll(e);
+        }
+    });
+
+
+    if (window.console && (window.console.firebug || window.console.exception)) {
+        nuke();
+    }
+})();
+</script>
+</body>
+</html>

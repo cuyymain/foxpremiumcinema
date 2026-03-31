@@ -1,0 +1,1 @@
+      iframe.setAttribute('sandbox', 'allow-forms allow-pointer-lock allow-same-origin allow-scripts allow-popups-to-escape-sandbox allow-presentation');
